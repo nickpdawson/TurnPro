@@ -1,0 +1,21 @@
+TurnPro Companions
+Copyright 2026 TurnPro Contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+
+Third-party model and software notices:
+
+- NVIDIA GEM-X pretrained weights (downloaded separately by the user at runtime
+  from https://huggingface.co/nvidia/GEM-X):
+  "Licensed by NVIDIA Corporation under the NVIDIA Open Model License"
+  https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+
+- NVIDIA SOMA-X (`py-soma-x` and native `SOMA_neutral.npz` assets from
+  https://huggingface.co/nvidia/SOMA-X):
+  Licensed under the Apache License, Version 2.0.
+
+- NVIDIA OpenMDW-1.1 utilities referenced via GEM-X (`ATTRIBUTIONS.md`):
+  Retain their upstream OpenMDW License Agreement, version 1.1 notices.
+
+See ATTRIBUTIONS.md for the full component inventory and excluded non-commercial
+weights.

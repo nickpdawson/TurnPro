@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Swift / macOS
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Model weights, media, and local lab configs
+weights/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.mp4
+*.mov
+*.MOV
+*.usdz
+*.tif
+*.tiff
+.env
+.env.*
+*.local.json
+*.local.yaml
+*.local.toml
+
+# OS
+.DS_Store
+.worktrees/

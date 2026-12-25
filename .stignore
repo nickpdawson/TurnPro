@@ -1,0 +1,15 @@
+.venv
+__pycache__
+.pytest_cache
+.build
+DerivedData
+weights
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.mp4
+*.mov
+*.MOV
+*.usdz
+.worktrees
