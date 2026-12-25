@@ -1,0 +1,38 @@
+# systemd unit for turnpro-companion-server.
+# Install: copy to /etc/systemd/system/turnpro-companion-server.service,
+# create the turnpro user, write /etc/turnpro/server.env, then
+#   systemctl daemon-reload && systemctl enable --now turnpro-companion-server
+
+[Unit]
+Description=TurnPro companion round-trip server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=turnpro
+Group=turnpro
+EnvironmentFile=/etc/turnpro/server.env
+ExecStart=/opt/turnpro/venv/bin/turnpro-companion-server
+Restart=on-failure
+RestartSec=5
+# Give a running engine time to receive SIGTERM and exit.
+TimeoutStopSec=30
+
+StateDirectory=turnpro
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/turnpro
+ReadOnlyPaths=/opt/turnpro
+# GPU access needs the device nodes; leave PrivateDevices off for CUDA hosts.
+PrivateDevices=false
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
