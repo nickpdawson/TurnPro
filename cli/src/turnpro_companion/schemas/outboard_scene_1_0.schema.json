@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turnproskiing.com/schemas/outboard_scene_1_0.schema.json",
+  "title": "TurnPro Outboard Scene Bundle Manifest (outboard_scene/1.0)",
+  "description": "Wire-compatible manifest contract shared by the TurnPro outboard CLI, self-hosted GPU worker, and macOS/iOS studio viewers.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "clip_id",
+    "fps_nominal",
+    "duration_s",
+    "provenance",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "outboard_scene/1.0"
+    },
+    "clip_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "video_filename": {
+      "type": ["string", "null"]
+    },
+    "fps_nominal": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pipeline_version": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "imu",
+        "lidar",
+        "pose_3d",
+        "turns",
+        "coaching",
+        "per_ski_force"
+      ],
+      "properties": {
+        "imu": { "$ref": "#/$defs/provenance" },
+        "lidar": { "$ref": "#/$defs/provenance" },
+        "pose_3d": { "$ref": "#/$defs/provenance" },
+        "turns": { "$ref": "#/$defs/provenance" },
+        "coaching": { "$ref": "#/$defs/provenance" },
+        "per_ski_force": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "timeline",
+        "soma_track",
+        "imu_g25",
+        "turns"
+      ],
+      "properties": {
+        "timeline": { "type": "string" },
+        "soma_rig_usdz": { "type": ["string", "null"] },
+        "soma_track": { "type": "string" },
+        "imu_g25": { "type": "string" },
+        "terrain_plinth_usdz": { "type": ["string", "null"] },
+        "turns": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "interpreted",
+        "simulated",
+        "unavailable"
+      ]
+    }
+  }
+}

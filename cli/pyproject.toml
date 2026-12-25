@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turnpro-companion"
+version = "0.1.0"
+description = "Outboard 3D ski analysis CLI: outboard_scene/1.0 bundles, slope-pitched SOMA tracks, and LiDAR relief dioramas."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "TurnPro contributors" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.24",
+  "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+# GEM-X itself installs from source (github.com/NVlabs/GEM-X); see README.
+cuda = ["torch>=2.4", "py-soma-x==0.3.3", "warp-lang>=1.5"]
+apple = ["torch>=2.4", "py-soma-x==0.3.3", "warp-lang>=1.5"]
+render = ["usd-core>=24.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+turnpro-companion = "turnpro_companion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+turnpro_companion = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
